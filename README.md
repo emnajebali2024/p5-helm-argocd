@@ -1,4 +1,4 @@
-\# TP5 Déploiement d'une application MERN avec Helm et Argo CD
+\# TP5 — Déploiement d'une application MERN avec Helm et Argo CD
 
 
 
@@ -8,9 +8,9 @@
 
 \*\*Environnement :\*\* Kubernetes avec Docker Desktop  
 
-\*\*Plateforme GitOps :\*\* Argo CD
+\*\*Plateforme GitOps :\*\* Argo CD  
 
-Etudiante : EMNA JBELI
+\*\*Étudiante :\*\* EMNA JBELI
 
 
 
@@ -158,7 +158,7 @@ helm lint .\\client
 
 
 
-Vérification des releases Helm :
+\*\*Vérification des releases Helm :\*\*
 
 
 
@@ -178,7 +178,7 @@ helm list -n mern
 
 
 
-!\[Validation des Helm Charts](mern-charts/screenshots/01-helm-charts.png)
+!\[Validation des Helm Charts](https://raw.githubusercontent.com/emnajebali2024/p5-helm-argocd/main/mern-charts/screenshots/01-helm-charts.png)
 
 
 
@@ -220,7 +220,7 @@ Ces commandes permettent de vérifier l'état des nœuds, des Pods, des Deployme
 
 
 
-!\[Vérification des Pods Kubernetes](mern-charts/screenshots/02-kubernetes-pods.png)
+!\[Vérification des Pods Kubernetes](https://raw.githubusercontent.com/emnajebali2024/p5-helm-argocd/main/mern-charts/screenshots/02-kubernetes-pods.png)
 
 
 
@@ -270,7 +270,7 @@ Trois applications ont été créées dans Argo CD à partir du dépôt GitHub :
 
 
 
-Vérification des applications :
+\*\*Vérification des applications :\*\*
 
 
 
@@ -290,7 +290,7 @@ kubectl get applications -n argocd
 
 
 
-!\[Applications Argo CD](mern-charts/screenshots/03-argocd-applications.png)
+!\[Applications Argo CD](https://raw.githubusercontent.com/emnajebali2024/p5-helm-argocd/main/mern-charts/screenshots/03-argocd-applications.png)
 
 
 
@@ -358,7 +358,7 @@ Après actualisation de l'application `server` dans Argo CD, l'état `OutOfSync`
 
 
 
-!\[GitOps Before Sync](mern-charts/screenshots/04-gitops-before-sync.png)
+!\[GitOps Before Sync](https://raw.githubusercontent.com/emnajebali2024/p5-helm-argocd/main/mern-charts/screenshots/04-gitops-before-sync.png)
 
 
 
@@ -376,11 +376,11 @@ Après la détection du changement, une synchronisation manuelle a été effectu
 
 1\. Accéder à l'application `server`.
 
-2\. Cliquer sur `Sync`.
+2\. Cliquer sur \*\*Sync\*\*.
 
 3\. Vérifier les ressources à synchroniser.
 
-4\. Confirmer avec `Synchronize`.
+4\. Confirmer avec \*\*Synchronize\*\*.
 
 5\. Vérifier la réussite de l'opération.
 
@@ -394,7 +394,7 @@ Après synchronisation, les trois applications atteignent l'état `Synced` et `H
 
 
 
-!\[GitOps After Sync - Argo CD](mern-charts/screenshots/05-gitops-after-sync-argocd.png)
+!\[GitOps After Sync - Argo CD](https://raw.githubusercontent.com/emnajebali2024/p5-helm-argocd/main/mern-charts/screenshots/05-gitops-after-sync-argocd.png)
 
 
 
@@ -430,11 +430,11 @@ Les trois replicas du backend sont disponibles.
 
 
 
-\### Capture 05 — Vérification finale depuis Kubernetes
+\### Capture 06 — Vérification finale depuis Kubernetes
 
 
 
-!\[GitOps After Sync - Kubernetes](mern-charts/screenshots/05-gitops-after-sync.png)
+!\[GitOps After Sync - Kubernetes](https://raw.githubusercontent.com/emnajebali2024/p5-helm-argocd/main/mern-charts/screenshots/05-gitops-after-sync.png)
 
 
 
@@ -502,11 +502,11 @@ Les tests HTTP ont confirmé que le frontend React et la route API `/record` son
 
 
 
-\### Capture 06 — Application MERN
+\### Capture 07 — Application MERN
 
 
 
-!\[Application MERN](mern-charts/screenshots/06-mern-application.png)
+!\[Application MERN](https://raw.githubusercontent.com/emnajebali2024/p5-helm-argocd/main/mern-charts/screenshots/06-mern-application.png)
 
 
 
@@ -565,8 +565,6 @@ Ce travail a ainsi permis de comprendre l'intérêt de GitOps pour assurer une g
 
 
 \*\*Repository :\*\* \[p5-helm-argocd](https://github.com/emnajebali2024/p5-helm-argocd)
-
-
 
 
 

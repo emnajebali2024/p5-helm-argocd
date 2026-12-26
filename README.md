@@ -1,28 +1,36 @@
-\# TP5 Déploiement d'une application MERN avec Helm et Argo CD
+﻿# TP5 Déploiement d'une application MERN avec Helm et Argo CD
 
 
 
-\*\*Module :\*\* DevOps  
-
-\*\*Année universitaire :\*\* 2026–2027  
-
-\*\*Environnement :\*\* Kubernetes avec Docker Desktop  
-
-\*\*Plateforme GitOps :\*\* Argo CD  
-
-\*\*Étudiante :\*\* EMNA JBELI
+**Module :** DevOps  
 
 
 
-\---
+**Année universitaire :** 2026–2027  
 
 
 
-\## 1. Introduction
+**Environnement :** Kubernetes avec Docker Desktop  
 
 
 
-Ce TP met en pratique le déploiement et la gestion d'une application conteneurisée dans Kubernetes avec \*\*Helm\*\* et \*\*Argo CD\*\*.
+**Plateforme GitOps :** Argo CD  
+
+
+
+**Étudiante :** EMNA JBELI
+
+
+
+---
+
+
+
+## 1. Introduction
+
+
+
+Ce TP met en pratique le déploiement et la gestion d'une application conteneurisée dans Kubernetes avec **Helm** et **Argo CD**.
 
 
 
@@ -30,11 +38,15 @@ L'application MERN est composée de trois éléments :
 
 
 
-\- \*\*MongoDB\*\* : base de données NoSQL.
+- **MongoDB** : base de données NoSQL.
 
-\- \*\*Server\*\* : backend Node.js et Express.
 
-\- \*\*Client\*\* : frontend React.
+
+- **Server** : backend Node.js et Express.
+
+
+
+- **Client** : frontend React.
 
 
 
@@ -42,37 +54,26 @@ Le déploiement est organisé en trois Helm Charts indépendants. Argo CD synchr
 
 
 
-\## 2. Technologies utilisées
+## 2. Technologies utilisées
 
 
 
 | Technologie | Utilisation |
-
 |---|---|
-
 | Docker | Conteneurisation |
-
 | Kubernetes | Orchestration des conteneurs |
-
 | Helm | Gestion des déploiements Kubernetes |
-
 | Argo CD | Déploiement GitOps |
-
 | MongoDB | Base de données NoSQL |
-
 | Node.js | Environnement backend |
-
 | Express.js | API REST |
-
 | React | Interface frontend |
-
 | Traefik | Ingress Controller |
-
 | Git et GitHub | Versionnement du code |
 
 
 
-\## 3. Architecture du projet
+## 3. Architecture du projet
 
 
 
@@ -84,13 +85,13 @@ p5-helm-argocd/
 
 └── mern-charts/
 
-&#x20;   ├── client/
+    ├── client/
 
-&#x20;   ├── mongodb/
+    ├── mongodb/
 
-&#x20;   ├── server/
+    ├── server/
 
-&#x20;   └── screenshots/
+    └── screenshots/
 
 ```
 
@@ -100,7 +101,7 @@ Chaque chart contient ses paramètres (`values.yaml`) et ses ressources Kubernet
 
 
 
-\## 4. Validation des Helm Charts
+## 4. Validation des Helm Charts
 
 
 
@@ -110,11 +111,11 @@ Commandes exécutées depuis le dossier `mern-charts` :
 
 ```powershell
 
-helm lint .\\mongodb
+helm lint .\mongodb
 
-helm lint .\\server
+helm lint .\server
 
-helm lint .\\client
+helm lint .\client
 
 helm list -n mern
 
@@ -122,19 +123,19 @@ helm list -n mern
 
 
 
-\*\*Résultat :\*\* les trois charts MongoDB, Server et Client ont été validés.
+**Résultat :** les trois charts MongoDB, Server et Client ont été validés.
 
 
 
-\### Capture 01 — Validation des Helm Charts
+### Capture 01 — Validation des Helm Charts
 
 
 
-!\[Validation des Helm Charts](mern-charts/screenshots/01-helm-charts.png)
+![Validation des Helm Charts](mern-charts/screenshots/01-helm-charts.png)
 
 
 
-\## 5. Déploiement sur Kubernetes
+## 5. Déploiement sur Kubernetes
 
 
 
@@ -156,19 +157,19 @@ kubectl get services -n mern
 
 
 
-\*\*Résultat :\*\* les composants de l'application sont déployés dans le cluster.
+**Résultat :** les composants de l'application sont déployés dans le cluster.
 
 
 
-\### Capture 02 — Pods Kubernetes
+### Capture 02 — Pods Kubernetes
 
 
 
-!\[Pods Kubernetes](mern-charts/screenshots/02-kubernetes-pods.png)
+![Pods Kubernetes](mern-charts/screenshots/02-kubernetes-pods.png)
 
 
 
-\## 6. Installation et configuration d'Argo CD
+## 6. Installation et configuration d'Argo CD
 
 
 
@@ -177,31 +178,20 @@ Trois applications ont été créées dans Argo CD à partir du dépôt GitHub :
 
 
 | Application | Chemin dans le dépôt |
-
 |---|---|
-
 | mongodb | `mern-charts/mongodb` |
-
 | server | `mern-charts/server` |
-
 | client | `mern-charts/client` |
 
 
 
 | Paramètre | Valeur |
-
 |---|---|
-
 | Repository | Dépôt GitHub du TP5 |
-
 | Branch | `main` |
-
 | Project | `default` |
-
 | Destination Cluster | `https://kubernetes.default.svc` |
-
 | Namespace | `mern` |
-
 | Sync Policy | Manual |
 
 
@@ -214,19 +204,19 @@ kubectl get applications -n argocd
 
 
 
-\*\*Résultat :\*\* les trois applications sont `Synced` et `Healthy`.
+**Résultat :** les trois applications sont `Synced` et `Healthy`.
 
 
 
-\### Capture 03 — Applications Argo CD
+### Capture 03 — Applications Argo CD
 
 
 
-!\[Applications Argo CD](mern-charts/screenshots/03-argocd-applications.png)
+![Applications Argo CD](mern-charts/screenshots/03-argocd-applications.png)
 
 
 
-\## 7. Test GitOps : détection d'un changement
+## 7. Test GitOps : détection d'un changement
 
 
 
@@ -236,7 +226,7 @@ Le nombre de replicas du backend a été modifié dans `mern-charts/server/value
 
 ```powershell
 
-git add .\\server\\values.yaml
+git add .\server\values.yaml
 
 git commit -m "test GitOps: scale server replicas to 3"
 
@@ -250,15 +240,15 @@ Après actualisation, l'état `OutOfSync` de l'application `server` indique que 
 
 
 
-\### Capture 04 — Détection du changement avant synchronisation
+### Capture 04 — Détection du changement avant synchronisation
 
 
 
-!\[Avant synchronisation](mern-charts/screenshots/04-gitops-before-sync.png)
+![Avant synchronisation](mern-charts/screenshots/04-gitops-before-sync.png)
 
 
 
-\## 8. Synchronisation GitOps
+## 8. Synchronisation GitOps
 
 
 
@@ -266,23 +256,31 @@ Une synchronisation manuelle a été effectuée depuis l'interface Web Argo CD :
 
 
 
-1\. Accéder à l'application `server`.
-
-2\. Cliquer sur \*\*Sync\*\*.
-
-3\. Vérifier les ressources à synchroniser.
-
-4\. Confirmer avec \*\*Synchronize\*\*.
-
-5\. Vérifier la réussite de l'opération.
+1. Accéder à l'application `server`.
 
 
 
-\### Capture 05 — Synchronisation réussie dans Argo CD
+2. Cliquer sur **Sync**.
 
 
 
-!\[Après synchronisation dans Argo CD](mern-charts/screenshots/05-gitops-after-sync-argocd.png)
+3. Vérifier les ressources à synchroniser.
+
+
+
+4. Confirmer avec **Synchronize**.
+
+
+
+5. Vérifier la réussite de l'opération.
+
+
+
+### Capture 05 — Synchronisation réussie dans Argo CD
+
+
+
+![Après synchronisation dans Argo CD](mern-charts/screenshots/05-gitops-after-sync-argocd.png)
 
 
 
@@ -310,15 +308,15 @@ server   3/3     3            3
 
 
 
-\### Capture 06 — Vérification finale depuis Kubernetes
+### Capture 06 — Vérification finale depuis Kubernetes
 
 
 
-!\[Après synchronisation dans Kubernetes](mern-charts/screenshots/05-gitops-after-sync.png)
+![Après synchronisation dans Kubernetes](mern-charts/screenshots/05-gitops-after-sync.png)
 
 
 
-\## 9. Accès à l'application MERN avec Traefik
+## 9. Accès à l'application MERN avec Traefik
 
 
 
@@ -352,35 +350,47 @@ curl.exe -H "Host: mern-app.local" http://localhost:8888/record
 
 
 
-\### Capture 07 — Application MERN
+### Capture 07 — Application MERN
 
 
 
-!\[Application MERN](mern-charts/screenshots/06-mern-application.png)
+![Application MERN](mern-charts/screenshots/06-mern-application.png)
 
 
 
-\## 10. Résultats obtenus
+## 10. Résultats obtenus
 
 
 
-\- Création et validation de trois Helm Charts indépendants.
-
-\- Déploiement des composants MERN sur Kubernetes.
-
-\- Installation d'Argo CD et connexion au dépôt GitHub.
-
-\- Création de trois applications Argo CD.
-
-\- Détection d'une modification dans Git et synchronisation manuelle.
-
-\- Vérification des replicas du backend.
-
-\- Accès au frontend et à l'API via Traefik.
+- Création et validation de trois Helm Charts indépendants.
 
 
 
-\## 11. Conclusion
+- Déploiement des composants MERN sur Kubernetes.
+
+
+
+- Installation d'Argo CD et connexion au dépôt GitHub.
+
+
+
+- Création de trois applications Argo CD.
+
+
+
+- Détection d'une modification dans Git et synchronisation manuelle.
+
+
+
+- Vérification des replicas du backend.
+
+
+
+- Accès au frontend et à l'API via Traefik.
+
+
+
+## 11. Conclusion
 
 
 
@@ -388,9 +398,10 @@ Ce TP a permis de pratiquer la conteneurisation, l'orchestration avec Kubernetes
 
 
 
-\---
+---
 
 
 
-\*\*Dépôt GitHub :\*\* \[p5-helm-argocd](https://github.com/emnajebali2024/p5-helm-argocd)
+**Dépôt GitHub :** [p5-helm-argocd](https://github.com/emnajebali2024/p5-helm-argocd)
+
 

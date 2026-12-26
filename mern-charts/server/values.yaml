@@ -1,0 +1,78 @@
+
+replicaCount: 3
+
+image:
+  repository: emnajebali/mern-server
+  pullPolicy: IfNotPresent
+  tag: "latest"
+
+imagePullSecrets: []
+
+nameOverride: ""
+fullnameOverride: server
+
+serviceAccount:
+  create: true
+  automount: true
+  annotations: {}
+  name: ""
+
+podAnnotations: {}
+podLabels: {}
+
+podSecurityContext: {}
+securityContext: {}
+
+service:
+  type: ClusterIP
+  port: 5000
+
+env:
+  - name: MONGO_URI
+    value: "mongodb://mongodb:27017/mern-app"
+  - name: PORT
+    value: "5000"
+
+ingress:
+  enabled: true
+  className: traefik
+  annotations: {}
+  hosts:
+    - host: mern-app.local
+      paths:
+        - path: /record
+          pathType: Prefix
+        - path: /update
+          pathType: Prefix
+  tls: []
+
+httpRoute:
+  enabled: false
+  annotations: {}
+  parentRefs: []
+  hostnames: []
+  rules: []
+
+resources: {}
+
+livenessProbe:
+  tcpSocket:
+    port: 5000
+  initialDelaySeconds: 10
+
+readinessProbe:
+  tcpSocket:
+    port: 5000
+
+autoscaling:
+  enabled: false
+  minReplicas: 1
+  maxReplicas: 100
+  targetCPUUtilizationPercentage: 80
+
+volumes: []
+volumeMounts: []
+
+nodeSelector: {}
+tolerations: []
+affinity: {}

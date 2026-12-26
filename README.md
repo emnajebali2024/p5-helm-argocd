@@ -1,4 +1,4 @@
-\# TP5 — Déploiement d'une application MERN avec Helm et Argo CD
+\# TP5 Déploiement d'une application MERN avec Helm et Argo CD
 
 
 
@@ -22,23 +22,23 @@
 
 
 
-Ce TP a pour objectif de mettre en pratique le déploiement et la gestion d'une application conteneurisée dans un environnement Kubernetes en utilisant \*\*Helm\*\* et \*\*Argo CD\*\*.
+Ce TP met en pratique le déploiement et la gestion d'une application conteneurisée dans Kubernetes avec \*\*Helm\*\* et \*\*Argo CD\*\*.
 
 
 
-Le projet consiste à déployer une application MERN composée de trois composants principaux :
+L'application MERN est composée de trois éléments :
 
 
 
-\- \*\*MongoDB\*\* : système de gestion de base de données NoSQL.
+\- \*\*MongoDB\*\* : base de données NoSQL.
 
-\- \*\*Server\*\* : backend développé avec Node.js et Express.
+\- \*\*Server\*\* : backend Node.js et Express.
 
-\- \*\*Client\*\* : frontend développé avec React.
+\- \*\*Client\*\* : frontend React.
 
 
 
-Le déploiement est organisé avec trois Helm Charts indépendants. Argo CD assure la synchronisation des configurations Kubernetes à partir d'un dépôt GitHub, selon le principe GitOps.
+Le déploiement est organisé en trois Helm Charts indépendants. Argo CD synchronise les configurations Kubernetes à partir d'un dépôt GitHub, selon le principe GitOps.
 
 
 
@@ -68,7 +68,7 @@ Le déploiement est organisé avec trois Helm Charts indépendants. Argo CD assu
 
 | Traefik | Ingress Controller |
 
-| Git et GitHub | Gestion du code source et versionnement |
+| Git et GitHub | Versionnement du code |
 
 
 
@@ -76,53 +76,19 @@ Le déploiement est organisé avec trois Helm Charts indépendants. Argo CD assu
 
 
 
-Le projet est organisé autour de trois Helm Charts indépendants :
-
-
-
 ```text
 
 p5-helm-argocd/
 
-│
-
 ├── README.md
-
-│
 
 └── mern-charts/
 
-&#x20;   │
+&#x20;   ├── client/
 
 &#x20;   ├── mongodb/
 
-&#x20;   │   ├── Chart.yaml
-
-&#x20;   │   ├── values.yaml
-
-&#x20;   │   └── templates/
-
-&#x20;   │
-
 &#x20;   ├── server/
-
-&#x20;   │   ├── Chart.yaml
-
-&#x20;   │   ├── values.yaml
-
-&#x20;   │   └── templates/
-
-&#x20;   │
-
-&#x20;   ├── client/
-
-&#x20;   │   ├── Chart.yaml
-
-&#x20;   │   ├── values.yaml
-
-&#x20;   │   └── templates/
-
-&#x20;   │
 
 &#x20;   └── screenshots/
 
@@ -130,7 +96,7 @@ p5-helm-argocd/
 
 
 
-Chaque chart contient ses propres paramètres (`values.yaml`) et ses ressources Kubernetes dans le dossier `templates`.
+Chaque chart contient ses paramètres (`values.yaml`) et ses ressources Kubernetes (dossier `templates`).
 
 
 
@@ -138,11 +104,7 @@ Chaque chart contient ses propres paramètres (`values.yaml`) et ses ressources 
 
 
 
-La commande `helm lint` permet de vérifier la structure et la validité des Helm Charts.
-
-
-
-\*\*Commandes exécutées :\*\*
+Commandes exécutées depuis le dossier `mern-charts` :
 
 
 
@@ -153,16 +115,6 @@ helm lint .\\mongodb
 helm lint .\\server
 
 helm lint .\\client
-
-```
-
-
-
-\*\*Vérification des releases Helm :\*\*
-
-
-
-```powershell
 
 helm list -n mern
 
@@ -178,7 +130,7 @@ helm list -n mern
 
 
 
-!\[Validation des Helm Charts](https://raw.githubusercontent.com/emnajebali2024/p5-helm-argocd/main/mern-charts/screenshots/01-helm-charts.png)
+!\[Validation des Helm Charts](mern-charts/screenshots/01-helm-charts.png)
 
 
 
@@ -186,11 +138,7 @@ helm list -n mern
 
 
 
-Les composants de l'application MERN sont déployés dans le cluster Kubernetes, dans le namespace `mern`.
-
-
-
-\*\*Commandes de vérification :\*\*
+Les composants sont déployés dans le namespace `mern`.
 
 
 
@@ -208,10 +156,6 @@ kubectl get services -n mern
 
 
 
-Ces commandes permettent de vérifier l'état des nœuds, des Pods, des Deployments et des Services Kubernetes.
-
-
-
 \*\*Résultat :\*\* les composants de l'application sont déployés dans le cluster.
 
 
@@ -220,15 +164,11 @@ Ces commandes permettent de vérifier l'état des nœuds, des Pods, des Deployme
 
 
 
-!\[Vérification des Pods Kubernetes](https://raw.githubusercontent.com/emnajebali2024/p5-helm-argocd/main/mern-charts/screenshots/02-kubernetes-pods.png)
+!\[Pods Kubernetes](mern-charts/screenshots/02-kubernetes-pods.png)
 
 
 
 \## 6. Installation et configuration d'Argo CD
-
-
-
-Argo CD est utilisé pour gérer les applications Kubernetes selon le principe GitOps.
 
 
 
@@ -245,10 +185,6 @@ Trois applications ont été créées dans Argo CD à partir du dépôt GitHub :
 | server | `mern-charts/server` |
 
 | client | `mern-charts/client` |
-
-
-
-\*\*Configuration principale :\*\*
 
 
 
@@ -270,10 +206,6 @@ Trois applications ont été créées dans Argo CD à partir du dépôt GitHub :
 
 
 
-\*\*Vérification des applications :\*\*
-
-
-
 ```powershell
 
 kubectl get applications -n argocd
@@ -282,7 +214,7 @@ kubectl get applications -n argocd
 
 
 
-\*\*Résultat :\*\* les trois applications sont synchronisées et leur état de santé est `Healthy`.
+\*\*Résultat :\*\* les trois applications sont `Synced` et `Healthy`.
 
 
 
@@ -290,7 +222,7 @@ kubectl get applications -n argocd
 
 
 
-!\[Applications Argo CD](https://raw.githubusercontent.com/emnajebali2024/p5-helm-argocd/main/mern-charts/screenshots/03-argocd-applications.png)
+!\[Applications Argo CD](mern-charts/screenshots/03-argocd-applications.png)
 
 
 
@@ -298,43 +230,7 @@ kubectl get applications -n argocd
 
 
 
-Un test GitOps a été réalisé afin de vérifier la détection automatique des changements effectués dans le dépôt GitHub.
-
-
-
-Le nombre de replicas du backend a été modifié dans :
-
-
-
-`mern-charts/server/values.yaml`
-
-
-
-\*\*Configuration initiale :\*\*
-
-
-
-```yaml
-
-replicaCount: 2
-
-```
-
-
-
-\*\*Nouvelle configuration :\*\*
-
-
-
-```yaml
-
-replicaCount: 3
-
-```
-
-
-
-La modification a ensuite été enregistrée et envoyée sur GitHub :
+Le nombre de replicas du backend a été modifié dans `mern-charts/server/values.yaml`, de `replicaCount: 2` à `replicaCount: 3`.
 
 
 
@@ -350,7 +246,7 @@ git push origin main
 
 
 
-Après actualisation de l'application `server` dans Argo CD, l'état `OutOfSync` indique que la configuration présente dans Git est différente de celle déployée dans Kubernetes.
+Après actualisation, l'état `OutOfSync` de l'application `server` indique que la configuration dans Git diffère de celle déployée dans Kubernetes.
 
 
 
@@ -358,7 +254,7 @@ Après actualisation de l'application `server` dans Argo CD, l'état `OutOfSync`
 
 
 
-!\[GitOps Before Sync](https://raw.githubusercontent.com/emnajebali2024/p5-helm-argocd/main/mern-charts/screenshots/04-gitops-before-sync.png)
+!\[Avant synchronisation](mern-charts/screenshots/04-gitops-before-sync.png)
 
 
 
@@ -366,11 +262,7 @@ Après actualisation de l'application `server` dans Argo CD, l'état `OutOfSync`
 
 
 
-Après la détection du changement, une synchronisation manuelle a été effectuée depuis l'interface Web Argo CD.
-
-
-
-\*\*Étapes réalisées :\*\*
+Une synchronisation manuelle a été effectuée depuis l'interface Web Argo CD :
 
 
 
@@ -386,19 +278,15 @@ Après la détection du changement, une synchronisation manuelle a été effectu
 
 
 
-Après synchronisation, les trois applications atteignent l'état `Synced` et `Healthy`.
-
-
-
 \### Capture 05 — Synchronisation réussie dans Argo CD
 
 
 
-!\[GitOps After Sync - Argo CD](https://raw.githubusercontent.com/emnajebali2024/p5-helm-argocd/main/mern-charts/screenshots/05-gitops-after-sync-argocd.png)
+!\[Après synchronisation dans Argo CD](mern-charts/screenshots/05-gitops-after-sync-argocd.png)
 
 
 
-\*\*Vérification depuis PowerShell :\*\*
+Vérification depuis PowerShell :
 
 
 
@@ -412,10 +300,6 @@ kubectl get deployment server -n mern
 
 
 
-\*\*Résultat obtenu pour le backend :\*\*
-
-
-
 ```text
 
 NAME     READY   UP-TO-DATE   AVAILABLE
@@ -426,15 +310,11 @@ server   3/3     3            3
 
 
 
-Les trois replicas du backend sont disponibles.
-
-
-
 \### Capture 06 — Vérification finale depuis Kubernetes
 
 
 
-!\[GitOps After Sync - Kubernetes](https://raw.githubusercontent.com/emnajebali2024/p5-helm-argocd/main/mern-charts/screenshots/05-gitops-after-sync.png)
+!\[Après synchronisation dans Kubernetes](mern-charts/screenshots/05-gitops-after-sync.png)
 
 
 
@@ -442,19 +322,7 @@ Les trois replicas du backend sont disponibles.
 
 
 
-Traefik est utilisé comme Ingress Controller afin de permettre l'accès à l'application depuis le navigateur.
-
-
-
-Le domaine local configuré est :
-
-
-
-`mern-app.local`
-
-
-
-Un port-forward permet d'exposer le service Traefik localement :
+Traefik sert d'Ingress Controller avec le domaine local `mern-app.local`.
 
 
 
@@ -466,15 +334,11 @@ kubectl port-forward svc/traefik 8888:80 -n traefik
 
 
 
-L'application frontend est accessible à l'adresse suivante :
+Frontend : <http://mern-app.local:8888>
 
 
 
-\*\*http://mern-app.local:8888\*\*
-
-
-
-\*\*Vérification du frontend :\*\*
+Vérification du frontend et de l'API, dans un second terminal :
 
 
 
@@ -482,23 +346,9 @@ L'application frontend est accessible à l'adresse suivante :
 
 curl.exe -H "Host: mern-app.local" http://localhost:8888
 
-```
-
-
-
-\*\*Vérification de l'API REST :\*\*
-
-
-
-```powershell
-
 curl.exe -H "Host: mern-app.local" http://localhost:8888/record
 
 ```
-
-
-
-Les tests HTTP ont confirmé que le frontend React et la route API `/record` sont accessibles.
 
 
 
@@ -506,7 +356,7 @@ Les tests HTTP ont confirmé que le frontend React et la route API `/record` son
 
 
 
-!\[Application MERN](https://raw.githubusercontent.com/emnajebali2024/p5-helm-argocd/main/mern-charts/screenshots/06-mern-application.png)
+!\[Application MERN](mern-charts/screenshots/06-mern-application.png)
 
 
 
@@ -514,29 +364,19 @@ Les tests HTTP ont confirmé que le frontend React et la route API `/record` son
 
 
 
-Les objectifs principaux du TP ont été réalisés :
-
-
-
-\- Création de trois Helm Charts indépendants.
-
-\- Validation des charts avec `helm lint`.
+\- Création et validation de trois Helm Charts indépendants.
 
 \- Déploiement des composants MERN sur Kubernetes.
 
-\- Installation et configuration d'Argo CD.
-
-\- Connexion du dépôt GitHub à Argo CD.
+\- Installation d'Argo CD et connexion au dépôt GitHub.
 
 \- Création de trois applications Argo CD.
 
-\- Détection d'une modification de configuration dans Git.
-
-\- Synchronisation manuelle des changements avec Kubernetes.
+\- Détection d'une modification dans Git et synchronisation manuelle.
 
 \- Vérification des replicas du backend.
 
-\- Accès au frontend et à l'API à travers Traefik.
+\- Accès au frontend et à l'API via Traefik.
 
 
 
@@ -544,15 +384,7 @@ Les objectifs principaux du TP ont été réalisés :
 
 
 
-Ce TP a permis de mettre en pratique plusieurs concepts fondamentaux du DevOps : la conteneurisation, l'orchestration avec Kubernetes, la gestion des déploiements avec Helm et l'approche GitOps avec Argo CD.
-
-
-
-Le test de modification du nombre de replicas a notamment permis de comprendre comment Argo CD détecte les différences entre l'état déclaré dans Git et l'état réel du cluster, puis applique les changements après synchronisation.
-
-
-
-Ce travail a ainsi permis de comprendre l'intérêt de GitOps pour assurer une gestion cohérente, traçable et reproductible des déploiements Kubernetes.
+Ce TP a permis de pratiquer la conteneurisation, l'orchestration avec Kubernetes, la gestion des déploiements avec Helm et l'approche GitOps avec Argo CD. Le test sur le nombre de replicas montre comment Argo CD détecte l'écart entre l'état déclaré dans Git et l'état du cluster, puis applique les changements après synchronisation.
 
 
 
@@ -560,11 +392,5 @@ Ce travail a ainsi permis de comprendre l'intérêt de GitOps pour assurer une g
 
 
 
-\## Dépôt GitHub
-
-
-
-\*\*Repository :\*\* \[p5-helm-argocd](https://github.com/emnajebali2024/p5-helm-argocd)
-
-
+\*\*Dépôt GitHub :\*\* \[p5-helm-argocd](https://github.com/emnajebali2024/p5-helm-argocd)
 
